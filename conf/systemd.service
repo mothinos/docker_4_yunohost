@@ -1,0 +1,15 @@
+[Unit]
+Description=Dockge (interface Docker Compose)
+Requires=docker.service
+After=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=__INSTALL_DIR__
+ExecStart=/usr/bin/docker compose -p __APP__ up -d
+ExecStop=/usr/bin/docker compose -p __APP__ stop
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,7 @@
+#!/bin/bash
+# Le pare-feu YunoHost fait "flush ruleset" : les règles réseau de Docker sont
+# effacées à chaque rechargement. Seul un redémarrage de Docker les recrée.
+#
+# try-restart : ne fait rien si Docker n'est pas encore lancé (démarrage).
+# --no-block : ne pas attendre, sinon nftables et Docker s'attendent l'un l'autre.
+systemctl --no-block try-restart docker.service || true

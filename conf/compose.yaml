@@ -1,0 +1,14 @@
+services:
+  dockge:
+    image: louislam/dockge:1.5.0
+    container_name: __APP__
+    restart: unless-stopped
+    ports:
+      # Local uniquement : l'accès passe par NGINX et le SSO YunoHost
+      - "127.0.0.1:__PORT__:5001"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - __DATA_DIR__/data:/app/data
+      - __DATA_DIR__/stacks:__DATA_DIR__/stacks
+    environment:
+      - DOCKGE_STACKS_DIR=__DATA_DIR__/stacks

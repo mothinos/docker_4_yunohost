@@ -1,0 +1,25 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Suppression de Dockge..."
+if ynh_hide_warnings yunohost service status "$app" >/dev/null; then
+    yunohost service remove "$app"
+fi
+ynh_config_remove_systemd
+docker rm -f "$app" 2>/dev/null || true
+ynh_config_remove_nginx
+
+# Docker n'est retiré que si cette appli l'a installé ET qu'aucun autre conteneur n'existe
+if [ "${docker_by_app:-0}" = "1" ] && [ -z "$(docker ps -aq)" ]; then
+    if ynh_hide_warnings yunohost service status docker >/dev/null; then
+        yunohost service remove docker
+    fi
+    ynh_apt_remove_dependencies
+else
+    ynh_print_warn "Docker est conservé (d'autres conteneurs existent, ou il était déjà installé)."
+    ynh_print_warn "Le hook pare-feu disparaît avec l'application : après un rechargement du pare-feu, lancez 'systemctl restart docker'."
+fi
+
+ynh_script_progression "Suppression terminée"

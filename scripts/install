@@ -1,0 +1,16 @@
+#!/bin/bash
+
+source _common.sh
+source /usr/share/yunohost/helpers
+
+ynh_script_progression "Installation de Docker..."
+install_docker
+
+ynh_script_progression "Configuration de Dockge..."
+add_dockge_config
+register_service
+
+ynh_script_progression "Démarrage (le téléchargement de l'image peut être long)..."
+ynh_systemctl --service="$app" --action="start"
+
+ynh_script_progression "Installation terminée"
